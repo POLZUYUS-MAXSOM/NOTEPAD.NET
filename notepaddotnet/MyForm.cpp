@@ -4,7 +4,7 @@ using namespace System;
 using namespace System::Windows::Forms;
 
 [STAThreadAttribute]
-int main(array<String^>^ args) { // Должно быть написано int main, а не void Main!
+int main(array<String^>^ args) { 
     Application::EnableVisualStyles();
     Application::SetCompatibleTextRenderingDefault(false);
     notepaddotnet::MyForm form;
