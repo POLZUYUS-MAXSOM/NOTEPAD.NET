@@ -8,12 +8,12 @@ namespace notepaddotnet {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
-
 	/// <summary>
 	/// Сводка для MyForm
 	/// </summary>
 	public ref class MyForm : public System::Windows::Forms::Form
 	{
+	private: String^  filepath;
 	public:
 		MyForm(void)
 		{
@@ -22,7 +22,14 @@ namespace notepaddotnet {
 			//TODO: добавьте код конструктора
 			//
 		}
-
+		MyForm(array<String^>^ args)
+		{
+			InitializeComponent();
+			if (args != nullptr && args->Length > 0)
+			{
+				filepath = args[0];
+			}
+		}
 	protected:
 		/// <summary>
 		/// Освободить все используемые ресурсы.
@@ -34,7 +41,6 @@ namespace notepaddotnet {
 				delete components;
 			}
 		}
-	private: String^  filepath;
 	private: bool redacted;
 	private: System::Windows::Forms::MenuStrip^ menuStrip1;
 	protected:
@@ -65,13 +71,24 @@ namespace notepaddotnet {
 	private: System::Windows::Forms::ToolStripSeparator^ toolStripSeparator2;
 	private: System::Windows::Forms::ToolStripMenuItem^ вставитьToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ вырезатьtoolStripMenuItem1;
-	private: System::Windows::Forms::MenuStrip^ menuStrip2;
-	private: System::Windows::Forms::ToolStripMenuItem^ символовToolStripMenuItem2;
 
-	private: System::Windows::Forms::ToolStripMenuItem^ count2;
-	private: System::Windows::Forms::ToolStripMenuItem^ символовtoolStripMenuItem;
 
-	private: System::Windows::Forms::ToolStripMenuItem^ count;
+
+
+
+
+
+	private: System::Windows::Forms::StatusStrip^ statusStrip1;
+	private: System::Windows::Forms::ToolStripStatusLabel^ символов;
+	private: System::Windows::Forms::ToolStripStatusLabel^ количество;
+	private: System::Windows::Forms::ToolStripStatusLabel^ абзацев;
+	private: System::Windows::Forms::ToolStripStatusLabel^ количествоабзацев;
+	private: System::Windows::Forms::ToolStripStatusLabel^ toolStripStatusLabel5;
+
+
+	private: System::Windows::Forms::ToolStripStatusLabel^ toolStripStatusLabel4;
+	private: System::Windows::Forms::ToolStripStatusLabel^ toolStripStatusLabel1;
+
 
 
 
@@ -117,14 +134,17 @@ namespace notepaddotnet {
 			this->openFileDialog1 = (gcnew System::Windows::Forms::OpenFileDialog());
 			this->saveFileDialog1 = (gcnew System::Windows::Forms::SaveFileDialog());
 			this->fontDialog1 = (gcnew System::Windows::Forms::FontDialog());
-			this->menuStrip2 = (gcnew System::Windows::Forms::MenuStrip());
-			this->символовtoolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->count = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->символовToolStripMenuItem2 = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->count2 = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->statusStrip1 = (gcnew System::Windows::Forms::StatusStrip());
+			this->символов = (gcnew System::Windows::Forms::ToolStripStatusLabel());
+			this->количество = (gcnew System::Windows::Forms::ToolStripStatusLabel());
+			this->toolStripStatusLabel5 = (gcnew System::Windows::Forms::ToolStripStatusLabel());
+			this->абзацев = (gcnew System::Windows::Forms::ToolStripStatusLabel());
+			this->количествоабзацев = (gcnew System::Windows::Forms::ToolStripStatusLabel());
+			this->toolStripStatusLabel4 = (gcnew System::Windows::Forms::ToolStripStatusLabel());
+			this->toolStripStatusLabel1 = (gcnew System::Windows::Forms::ToolStripStatusLabel());
 			this->menuStrip1->SuspendLayout();
 			this->lol->SuspendLayout();
-			this->menuStrip2->SuspendLayout();
+			this->statusStrip1->SuspendLayout();
 			this->SuspendLayout();
 			// 
 			// menuStrip1
@@ -310,52 +330,68 @@ namespace notepaddotnet {
 			// 
 			this->saveFileDialog1->Filter = resources->GetString(L"saveFileDialog1.Filter");
 			// 
-			// menuStrip2
+			// statusStrip1
 			// 
-			this->menuStrip2->BackColor = System::Drawing::SystemColors::ActiveCaption;
-			this->menuStrip2->Dock = System::Windows::Forms::DockStyle::Bottom;
-			this->menuStrip2->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(4) {
-				this->символовtoolStripMenuItem,
-					this->count, this->символовToolStripMenuItem2, this->count2
+			this->statusStrip1->Items->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(7) {
+				this->символов, this->количество,
+					this->toolStripStatusLabel5, this->абзацев, this->количествоабзацев, this->toolStripStatusLabel4, this->toolStripStatusLabel1
 			});
-			this->menuStrip2->Location = System::Drawing::Point(0, 324);
-			this->menuStrip2->Name = L"menuStrip2";
-			this->menuStrip2->Size = System::Drawing::Size(632, 24);
-			this->menuStrip2->TabIndex = 2;
-			this->menuStrip2->Text = L"menuStrip2";
+			this->statusStrip1->Location = System::Drawing::Point(0, 326);
+			this->statusStrip1->Name = L"statusStrip1";
+			this->statusStrip1->Size = System::Drawing::Size(632, 22);
+			this->statusStrip1->TabIndex = 4;
+			this->statusStrip1->Text = L"statusStrip1";
 			// 
-			// символовtoolStripMenuItem
+			// символов
 			// 
-			this->символовtoolStripMenuItem->Name = L"символовtoolStripMenuItem";
-			this->символовtoolStripMenuItem->Size = System::Drawing::Size(79, 20);
-			this->символовtoolStripMenuItem->Text = L"Символов:";
+			this->символов->Name = L"символов";
+			this->символов->Size = System::Drawing::Size(67, 17);
+			this->символов->Text = L"Символов:";
 			// 
-			// count
+			// количество
 			// 
-			this->count->Name = L"count";
-			this->count->Size = System::Drawing::Size(25, 20);
-			this->count->Text = L"0";
+			this->количество->Name = L"количество";
+			this->количество->Size = System::Drawing::Size(13, 17);
+			this->количество->Text = L"0";
 			// 
-			// символовToolStripMenuItem2
+			// toolStripStatusLabel5
 			// 
-			this->символовToolStripMenuItem2->Name = L"символовToolStripMenuItem2";
-			this->символовToolStripMenuItem2->Size = System::Drawing::Size(67, 20);
-			this->символовToolStripMenuItem2->Text = L"Абзацев:";
+			this->toolStripStatusLabel5->Name = L"toolStripStatusLabel5";
+			this->toolStripStatusLabel5->Size = System::Drawing::Size(10, 17);
+			this->toolStripStatusLabel5->Text = L"|";
 			// 
-			// count2
+			// абзацев
 			// 
-			this->count2->Name = L"count2";
-			this->count2->Size = System::Drawing::Size(25, 20);
-			this->count2->Text = L"0";
+			this->абзацев->Name = L"абзацев";
+			this->абзацев->Size = System::Drawing::Size(55, 17);
+			this->абзацев->Text = L"Абзацев:";
+			// 
+			// количествоабзацев
+			// 
+			this->количествоабзацев->Name = L"количествоабзацев";
+			this->количествоабзацев->Size = System::Drawing::Size(13, 17);
+			this->количествоабзацев->Text = L"0";
+			// 
+			// toolStripStatusLabel4
+			// 
+			this->toolStripStatusLabel4->Name = L"toolStripStatusLabel4";
+			this->toolStripStatusLabel4->Size = System::Drawing::Size(0, 17);
+			// 
+			// toolStripStatusLabel1
+			// 
+			this->toolStripStatusLabel1->Name = L"toolStripStatusLabel1";
+			this->toolStripStatusLabel1->Size = System::Drawing::Size(49, 17);
+			this->toolStripStatusLabel1->Text = L"ыфвфы";
+			this->toolStripStatusLabel1->Visible = false;
 			// 
 			// MyForm
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(632, 348);
+			this->Controls->Add(this->statusStrip1);
 			this->Controls->Add(this->textBox1);
 			this->Controls->Add(this->menuStrip1);
-			this->Controls->Add(this->menuStrip2);
 			this->MainMenuStrip = this->menuStrip1;
 			this->MinimumSize = System::Drawing::Size(648, 387);
 			this->Name = L"MyForm";
@@ -364,8 +400,8 @@ namespace notepaddotnet {
 			this->menuStrip1->ResumeLayout(false);
 			this->menuStrip1->PerformLayout();
 			this->lol->ResumeLayout(false);
-			this->menuStrip2->ResumeLayout(false);
-			this->menuStrip2->PerformLayout();
+			this->statusStrip1->ResumeLayout(false);
+			this->statusStrip1->PerformLayout();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
@@ -444,8 +480,8 @@ private: System::Void сохранитьToolStripMenuItem_Click(System::Object^ sender, S
 }
 private: System::Void textBox1_TextChanged(System::Object^ sender, System::EventArgs^ e) {
 	redacted = true;
-	count->Text = System::Convert::ToString(textBox1->TextLength);
-	count2->Text = System::Convert::ToString(textBox1->Lines->Length);
+	количество->Text = System::Convert::ToString(textBox1->TextLength);
+	количествоабзацев->Text = System::Convert::ToString(textBox1->Lines->Length);
 }
 private: System::Void выходToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	System::Windows::Forms::Application::Exit();
@@ -475,8 +511,8 @@ private: System::Void MyForm_Load(System::Object^ sender, System::EventArgs^ e) 
 			копироватьToolStripMenuItem->Text = lines[9];
 			вставитьToolStripMenuItem->Text = lines[10];
 			вырезатьtoolStripMenuItem1->Text = lines[11];
-			символовtoolStripMenuItem->Text = lines[12];
-			символовToolStripMenuItem2->Text = lines[13];
+			символов->Text = lines[12];
+			абзацев->Text = lines[13];
 		}
 		else if (lines[34] == "ru")
 		{
@@ -492,9 +528,19 @@ private: System::Void MyForm_Load(System::Object^ sender, System::EventArgs^ e) 
 			копироватьToolStripMenuItem->Text = lines[26];
 			вставитьToolStripMenuItem->Text = lines[27];
 			вырезатьtoolStripMenuItem1->Text = lines[28];
-			символовtoolStripMenuItem->Text = lines[29];
-			символовToolStripMenuItem2->Text = lines[30];
+			символов->Text = lines[29];
+			абзацев->Text = lines[30];
 		}
+		if (filepath != "" && filepath != nullptr)
+		{
+			if (System::IO::File::Exists(filepath))
+			{
+				array<String^>^ lines2 = System::IO::File::ReadAllLines(filepath);
+				textBox1->Lines = lines2;
+				toolStripStatusLabel1->Text = filepath;
+			}
+		}
+
 	}
 	catch (System::Exception^ ex)
 	{
@@ -515,6 +561,7 @@ private: System::Void шрифтToolStripMenuItem_Click(System::Object^ sender, Syste
 }
 private: System::Void копироватьToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	textBox1->Copy();
+	
 }
 private: System::Void вставитьToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	textBox1->Paste();
