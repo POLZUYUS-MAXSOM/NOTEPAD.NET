@@ -83,6 +83,7 @@ namespace notepaddotnet {
 			this->toolStripComboBox1->Items->AddRange(gcnew cli::array< System::Object^  >(2) { L"light", L"black" });
 			this->toolStripComboBox1->Name = L"toolStripComboBox1";
 			this->toolStripComboBox1->Size = System::Drawing::Size(121, 23);
+			this->toolStripComboBox1->Visible = false;
 			this->toolStripComboBox1->SelectedIndexChanged += gcnew System::EventHandler(this, &MyForm1::toolStripComboBox1_SelectedIndexChanged);
 			// 
 			// òåìàToolStripMenuItem
@@ -140,51 +141,60 @@ namespace notepaddotnet {
 			this->PerformLayout();
 
 		}
-#pragma endregion
 	private: System::Void toolStripComboBox1_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
+		String^ path = System::IO::Path::Combine(Application::StartupPath, L"settings.setting");
+		array<String^>^ lines = System::IO::File::ReadAllLines(path);
 		if (toolStripComboBox1->SelectedIndex == 1)
 		{
-			array<String^>^ lines = System::IO::File::ReadAllLines(System::IO::Path::Combine(Application::StartupPath, L"settings.setting"));
-			lines[35] = "black";
-			System::IO::File::WriteAllLines(System::IO::Path::Combine(Application::StartupPath, L"settings.setting"), lines);
+			lines[39] = "black";
 		}
 		else
 		{
-			array<String^>^ lines = System::IO::File::ReadAllLines(System::IO::Path::Combine(Application::StartupPath, L"settings.setting"));
-			lines[35] = "light";
-			System::IO::File::WriteAllLines(System::IO::Path::Combine(Application::StartupPath, L"settings.setting"), lines);
+			lines[39] = "light";
+		}
+		System::IO::File::WriteAllLines(path, lines);
+	}
 
+	private: System::Void toolStripComboBox2_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
+		String^ path = System::IO::Path::Combine(Application::StartupPath, L"settings.setting");
+		array<String^>^ lines = System::IO::File::ReadAllLines(path);
+		if (toolStripComboBox2->SelectedIndex == 0)
+		{
+			lines[38] = "ru";
+		}
+		else
+		{
+			lines[38] = "en";
+		}
+		System::IO::File::WriteAllLines(path, lines);
+	}
+
+	private: System::Void MyForm1_Load(System::Object^ sender, System::EventArgs^ e) {
+		String^ path = System::IO::Path::Combine(Application::StartupPath, L"settings.setting");
+		array<String^>^ lines = System::IO::File::ReadAllLines(path);
+
+		if (lines[39] == "black")
+		{
+			this->BackColor = System::Drawing::Color::Black;
+			this->ForeColor = System::Drawing::Color::White;
+			menuStrip1->BackColor = System::Drawing::Color::Black;
+			menuStrip2->BackColor = System::Drawing::Color::Black;
+			òåìàToolStripMenuItem->ForeColor = System::Drawing::Color::White;
+			ÿçûêtoolStripMenuItem1->ForeColor = System::Drawing::Color::White;
+		}
+
+		if (lines[38] == "en")
+		{
+			this->Text = lines[14];
+			òåìàToolStripMenuItem->Text = lines[15];
+			ÿçûêtoolStripMenuItem1->Text = lines[16];
+		}
+		else if (lines[38] == "ru")
+		{
+			this->Text = lines[33];
+			òåìàToolStripMenuItem->Text = lines[34];
+			ÿçûêtoolStripMenuItem1->Text = lines[35];
 		}
 	}
-private: System::Void toolStripComboBox2_SelectedIndexChanged(System::Object^ sender, System::EventArgs^ e) {
-	if (toolStripComboBox1->SelectedIndex == 1)
-	{
-		array<String^>^ lines = System::IO::File::ReadAllLines(System::IO::Path::Combine(Application::StartupPath, L"settings.setting"));
-		lines[34] = "ru";
-		System::IO::File::WriteAllLines(System::IO::Path::Combine(Application::StartupPath, L"settings.setting"), lines);
-	}
-	else
-	{
-		array<String^>^ lines = System::IO::File::ReadAllLines(System::IO::Path::Combine(Application::StartupPath, L"settings.setting"));
-		lines[34] = "en";
-		System::IO::File::WriteAllLines(System::IO::Path::Combine(Application::StartupPath, L"settings.setting"), lines);
-
-	}
-}
-private: System::Void MyForm1_Load(System::Object^ sender, System::EventArgs^ e) {
-	array<String^>^ lines = System::IO::File::ReadAllLines(System::IO::Path::Combine(Application::StartupPath, L"settings.setting"));
-	if (lines[34] == "en")
-	{
-		this->Text = lines[14];
-		òåìàToolStripMenuItem->Text = lines[15];
-		ÿçûêtoolStripMenuItem1->Text = lines[16];
-	}
-	if (lines[34] == "en")
-	{
-		this->Text = lines[31];
-		òåìàToolStripMenuItem->Text = lines[32];
-		ÿçûêtoolStripMenuItem1->Text = lines[33];
-	}
-}
 };
 }
